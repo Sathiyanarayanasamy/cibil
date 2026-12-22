@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIBIL Mock Bureau | Your CIBIL Score, in your hands</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-top">
+      <a class="logo" href="#">
+        <span class="logo-text">CIBIL</span>
+        <span class="logo-sub">Part of TransUnion</span>
+      </a>
+
+      <nav class="mode-tabs" aria-label="Audience">
+        <a href="#">BUSINESS</a>
+        <a href="#" class="active">PERSONAL</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-pill" onclick="focusPan()">NEW USER</button>
+        <button class="btn-pill" onclick="focusPan()">EXISTING USER</button>
+        <span class="header-sep"></span>
+        <span class="lang">
+          <span class="flag" aria-hidden="true"><span class="f1"></span><span class="f2"></span><span class="f3"></span></span>
+          ENGLISH
+        </span>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="#">Products &amp; Services</a></li>
+        <li><a href="#">Knowledge Center</a></li>
+        <li><a href="#">Consumer Grievance</a></li>
+        <li><a href="#">Support</a></li>
+        <li><a href="#">About</a></li>
+        <li>
+          <button class="search-btn" onclick="focusPan()" aria-label="Search">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="10.5" cy="10.5" r="6.5"></circle><line x1="15.5" y1="15.5" x2="21" y2="21"></line>
+            </svg>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+
+    <div>
+      <h1>Your <span class="blue">CIBIL Score</span>, in your hands.<br>
+      Stay informed, stay ahead.</h1>
+
+      <div class="info-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21c0 .6.4 1 1 1h4c.6 0 1-.4 1-1v-1H9v1zm3-19C6.5 2 2 6.5 2 12c0 2 .6 3.8 1.7 5.3.6.8 1 1.7 1.2 2.7h14.2c.2-1 .6-1.9 1.2-2.7C21.4 15.8 22 14 22 12c0-5.5-4.5-10-10-10z"/></svg>
+        <span>Don&rsquo;t worry! Checking your own CIBIL Score <strong>won&rsquo;t lower it.</strong></span>
+      </div>
+
+      <div class="hero-cta">
+        <div class="hero-rule"></div>
+        <p>Become credit ready today!</p>
+        <p class="login-line">Already have an account? <a href="#" onclick="focusPan(); return false;">Log in</a></p>
+        <button class="btn-cta" onclick="focusPan()">GET YOUR FREE CIBIL SCORE &amp; REPORT <span class="arrow">&rarr;</span></button>
+
+        <form class="pan-check" id="panForm">
+          <label for="panInput">ENTER PAN NUMBER</label>
+          <div class="pan-row">
+            <input type="text" id="panInput" placeholder="ABCDE1234F" maxlength="10" autocomplete="off" spellcheck="false">
+            <button type="submit" class="btn-pill">CHECK SCORE</button>
+          </div>
+          <p class="pan-hint">Try a sample PAN: <code>ABCDE1234F</code> <code>PQRST5678G</code> <code>XYZWA9012H</code></p>
+          <div id="formAlert"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Gauge card -->
+    <div class="gauge-col">
+      <div class="gauge-card">
+        <h2>Your CIBIL Score</h2>
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 300 170" width="100%" aria-hidden="true">
+            <path d="M 25 150 A 125 125 0 0 1 275 150" fill="none" stroke="#e8e8e8" stroke-width="15"/>
+            <path d="M 25 150 A 125 125 0 0 1 102 46" fill="none" stroke="#d90b2c" stroke-width="15"/>
+            <path d="M 102 46 A 125 125 0 0 1 168 27" fill="none" stroke="#f26522" stroke-width="15"/>
+            <path d="M 168 27 A 125 125 0 0 1 226 60" fill="none" stroke="#fcd10a" stroke-width="15"/>
+            <path d="M 226 60 A 125 125 0 0 1 275 150" fill="none" stroke="#5a9e06" stroke-width="15"/>
+            <text x="18" y="168" font-size="13" fill="#8a8a8a">300</text>
+            <text x="262" y="168" font-size="13" fill="#8a8a8a">900</text>
+          </svg>
+          <div class="gauge-needle" id="needle"></div>
+        </div>
+        <div class="gauge-score" id="gaugeScore">736</div>
+        <div class="gauge-label" id="gaugeLabel">GOOD</div>
+        <p class="gauge-note"><strong>7000+ banks &amp; financial institutions in India</strong><br>rely on CIBIL Score to approve loans/credit cards</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= REPORT ================= -->
+<section class="section wrap hidden" id="reportSection">
+  <h2 class="title">Credit Report Summary</h2>
+  <p class="sub" id="reportSub">Full bureau summary for the PAN you checked.</p>
+
+  <div class="report-card">
+    <div class="report-grid">
+      <div class="stat"><div class="k">CIBIL Score</div><div class="v" id="stScore">—</div></div>
+      <div class="stat"><div class="k">Open Accounts</div><div class="v" id="stAccounts">—</div></div>
+      <div class="stat"><div class="k">Total Days Past Due</div><div class="v" id="stDpd">—</div></div>
+      <div class="stat"><div class="k">Hard Inquiries</div><div class="v" id="stInq">—</div></div>
+      <div class="stat"><div class="k">Write-offs</div><div class="v" id="stWriteOff">—</div></div>
+      <div class="stat"><div class="k">Settlements</div><div class="v" id="stSettle">—</div></div>
+      <div class="stat"><div class="k">Risk Category</div><div class="v" id="stCat" style="font-size:18px;">—</div></div>
+      <div class="stat"><div class="k">Last Updated</div><div class="v" id="stUpdated" style="font-size:18px;">—</div></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Account</th><th>Type</th><th>Status</th><th>Opened</th><th>Current Balance</th><th>High Value</th><th>DPD</th></tr>
+      </thead>
+      <tbody id="accountsBody"></tbody>
+    </table>
+
+    <div id="reportAlert"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>CIBIL Mock Bureau &copy; 2025 &mdash; demonstration site for the MSME Loan Underwriting Desk prototype.</div>
+    <div class="mock-note">MOCK SERVICE &middot; All data is synthetic. Not affiliated with CIBIL / TransUnion.</div>
+  </div>
+</footer>
+
+<script>
+  // Score (300-900) -> needle angle (-80deg .. +80deg), and label
+  function scoreAngle(score) { return -80 + ((score - 300) / 600) * 160; }
+  function scoreLabel(score) {
+    if (score >= 750) return ['EXCELLENT', '#5a9e06'];
+    if (score >= 700) return ['GOOD', '#7fae0e'];
+    if (score >= 650) return ['FAIR', '#d9a400'];
+    if (score >= 580) return ['AVERAGE', '#f26522'];
+    return ['POOR', '#d90b2c'];
+  }
+  function money(n) { return '₹' + Number(n || 0).toLocaleString('en-IN'); }
+  function dpdBadge(dpd, status) {
+    if (status === 'settled') return '<span class="badge b-settled">Settled</span>';
+    if (!dpd) return '<span class="badge b-ok">0 · Current</span>';
+    if (dpd <= 30) return '<span class="badge b-warn">' + dpd + ' DPD</span>';
+    return '<span class="badge b-bad">' + dpd + ' DPD</span>';
+  }
+  function focusPan() {
+    var el = document.getElementById('panInput');
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(function () { el.focus(); }, 350);
+  }
+  function setGauge(score) {
+    var needle = document.getElementById('needle');
+    var lbl = scoreLabel(score);
+    document.getElementById('gaugeScore').textContent = score;
+    var gl = document.getElementById('gaugeLabel');
+    gl.textContent = lbl[0]; gl.style.color = lbl[1];
+    needle.style.setProperty('--angle', scoreAngle(score) + 'deg');
+  }
+
+  // Default like the screenshot (736) on load
+  setGauge(736);
+
+  document.getElementById('panForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pan = document.getElementById('panInput').value.trim().toUpperCase();
+    var alertBox = document.getElementById('formAlert');
+    alertBox.innerHTML = '';
+
+    if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)) {
+      alertBox.innerHTML = '<div class="alert alert-error">Please enter a valid PAN (5 letters + 4 digits + 1 letter), e.g. ABCDE1234F.</div>';
+      return;
+    }
+
+    // 1) Try the live API (when deployed together on Render). 2) Fall back to
+    //    built-in demo data so the static (Netlify/GitHub Pages) version still works.
+    var DEMO = {
+      'ABCDE1234F': { pan:'ABCDE1234F', score:785, range:'Excellent', category:'Low risk', last_updated:'2025-11-15', last_generated:'2025-11-15',
+        accounts:[ {account_number:'XXXX1234',type:'home-loan',status:'open',opened_date:'2022-03-15',current_balance:1500000,high_value:2200000,dpd:0},
+                   {account_number:'XXXX5678',type:'credit-card',status:'open',opened_date:'2021-06-20',current_balance:45000,high_value:120000,dpd:0} ],
+        inquiries:3, days_past_due_total:0, write_off_count:0, settlement_count:0 },
+      'PQRST5678G': { pan:'PQRST5678G', score:520, range:'Poor', category:'High risk', last_updated:'2025-11-15', last_generated:'2025-11-15',
+        accounts:[ {account_number:'XXXX9012',type:'personal-loan',status:'open',opened_date:'2023-01-10',current_balance:850000,high_value:950000,dpd:90},
+                   {account_number:'XXXX3456',type:'credit-card',status:'settled',opened_date:'2020-11-05',current_balance:0,high_value:65000,dpd:180} ],
+        inquiries:12, days_past_due_total:270, write_off_count:1, settlement_count:1 },
+      'XYZWA9012H': { pan:'XYZWA9012H', score:630, range:'Average', category:'Moderate risk', last_updated:'2025-11-15', last_generated:'2025-11-15',
+        accounts:[ {account_number:'XXXX7890',type:'auto-loan',status:'open',opened_date:'2022-08-08',current_balance:320000,high_value:410000,dpd:30} ],
+        inquiries:7, days_past_due_total:30, write_off_count:0, settlement_count:0 }
+    };
+    function getReport(p) {
+      return fetch('/credit-report/' + p)
+        .then(function (r) { if (!r.ok) throw new Error('not-found'); return r.json(); })
+        .catch(function () {
+          if (DEMO[p]) return DEMO[p];
+          throw new Error('No mock bureau record found for PAN ' + p + '. Try ABCDE1234F, PQRST5678G or XYZWA9012H.');
+        });
+    }
+    getReport(pan)
+      .then(function (data) {
+        setGauge(data.score);
+        document.getElementById('stScore').textContent = data.score;
+        document.getElementById('stAccounts').textContent = data.accounts.length;
+        document.getElementById('stDpd').textContent = data.days_past_due_total;
+        document.getElementById('stInq').textContent = data.inquiries;
+        document.getElementById('stWriteOff').textContent = data.write_off_count;
+        document.getElementById('stSettle').textContent = data.settlement_count;
+        document.getElementById('stCat').textContent = data.category;
+        document.getElementById('stUpdated').textContent = data.last_updated;
+        document.getElementById('reportSub').textContent = 'Full bureau summary for PAN ' + data.pan + ' · CIR generated ' + data.last_generated;
+
+        var rows = data.accounts.map(function (a) {
+          return '<tr><td>' + a.account_number + '</td><td>' + a.type + '</td><td>' +
+            a.status + '</td><td>' + a.opened_date + '</td><td>' + money(a.current_balance) +
+            '</td><td>' + money(a.high_value) + '</td><td>' + dpdBadge(a.dpd, a.status) + '</td></tr>';
+        }).join('');
+        document.getElementById('accountsBody').innerHTML = rows;
+
+        document.getElementById('reportSection').classList.remove('hidden');
+        document.getElementById('reportSection').scrollIntoView({ behavior: 'smooth' });
+      })
+      .catch(function (err) {
+        alertBox.innerHTML = '<div class="alert alert-error">' + err.message + '</div>';
+        document.getElementById('reportSection').classList.add('hidden');
+      });
+  });
+</script>
+</body>
+</html>
